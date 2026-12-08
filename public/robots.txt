@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ais-pre-r2uaacfgk7qj4plllb2x3j-1019924536642.asia-southeast1.run.app/sitemap.xml
+Sitemap: https://muhammad-anas-toheedi-jui.vercel.app/sitemap.xml
