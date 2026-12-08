@@ -1,0 +1,6 @@
+{
+  "name": "Saaz Studio",
+  "description": "Bilingual Urdu and English creative web studio with an interactive live website customizer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
