@@ -6,8 +6,7 @@ interface HeroSectionProps {
   onToggleTheme: () => void;
 }
 
-const COVER_IMAGE_PATH =
-  '/assets/aistudio/facebook-page-cover-1796748653117_9e7b9020.png';
+const COVER_IMAGE_PATH = '/assets/cover-banner.webp';
 
 export function HeroSection({theme, onToggleTheme}: HeroSectionProps) {
   const [imgError, setImgError] = useState(false);

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://muhammad-anas-toheedi-jui.vercel.app/sitemap.xml
+Sitemap: https://muhammad-anas-toheedi-786.vercel.app/sitemap.xml
