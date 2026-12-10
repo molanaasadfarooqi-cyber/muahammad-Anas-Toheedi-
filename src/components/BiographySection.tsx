@@ -25,12 +25,12 @@ export function BiographySection() {
   return (
     <section
       id="biography"
-      className="py-10 lg:py-14 border-t border-zinc-200 dark:border-zinc-800"
+      className="py-10 lg:py-14 border-t border-stone-200/90 dark:border-zinc-800"
     >
       <div className="max-w-6xl mx-auto px-6">
-        <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden">
-          {/* Green Background Header Banner */}
-          <div className="bg-emerald-800 dark:bg-emerald-900 text-white px-6 sm:px-10 py-6 sm:py-8 text-center">
+        <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200/90 dark:border-zinc-800 overflow-hidden">
+          {/* Deep Emerald Archival Header Banner */}
+          <div className="bg-emerald-900 dark:bg-emerald-950 text-white px-6 sm:px-10 py-6 sm:py-8 text-center border-b border-amber-400/25">
             <h2 className="font-nastaliq text-2xl sm:text-3xl lg:text-4xl leading-[1.9] text-balance">
               مختصر تعارف خانوادہ توحیدی و حضرت توحیدی
             </h2>
@@ -39,40 +39,40 @@ export function BiographySection() {
           {/* Biography Content */}
           <div className="p-6 sm:p-10 lg:p-12 space-y-8">
             {/* Bismillah & Biography Title */}
-            <div className="text-center space-y-3 pb-6 border-b border-zinc-200 dark:border-zinc-800">
-              <p className="font-nastaliq text-2xl sm:text-3xl text-emerald-800 dark:text-emerald-400 leading-[2]">
+            <div className="text-center space-y-3 pb-8 border-b border-stone-200 dark:border-zinc-800">
+              <p className="font-nastaliq text-2xl sm:text-3xl text-emerald-900 dark:text-emerald-400 leading-[2]">
                 بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
               </p>
 
-              <h3 className="font-nastaliq text-2xl sm:text-3xl text-zinc-950 dark:text-zinc-50 leading-[1.95]">
+              <h3 className="font-nastaliq text-2xl sm:text-3xl lg:text-4xl text-zinc-950 dark:text-zinc-50 leading-[1.9]">
                 سوانح حیات: حضرت مولانا عبدالستار توحیدیؒ
               </h3>
 
-              <p className="font-nastaliq text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 leading-[1.9]">
+              <p className="font-nastaliq text-lg sm:text-xl text-stone-600 dark:text-zinc-400 leading-[1.9]">
                 (امام و خطیب جامع مسجد حنفیہ، چوک نیا محلہ راولپنڈی)
               </p>
             </div>
 
-            {/* Structured Subsections */}
-            <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+            {/* Structured Editorial Monograph Columns */}
+            <div className="divide-y divide-stone-200/90 dark:divide-zinc-800">
               {BIOGRAPHY_ENTRIES.map((item) => (
                 <article
                   key={item.heading}
-                  className="py-6 first:pt-0 last:pb-0 space-y-2.5"
+                  className="py-7 first:pt-2 last:pb-2 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-baseline"
                 >
-                  <h4 className="font-nastaliq text-xl sm:text-2xl text-emerald-800 dark:text-emerald-400 leading-[1.9]">
+                  <h4 className="lg:col-span-4 font-nastaliq text-xl sm:text-2xl text-emerald-900 dark:text-emerald-400 leading-[1.9]">
                     {item.heading}
                   </h4>
-                  <p className="font-nastaliq text-base sm:text-lg text-zinc-800 dark:text-zinc-200 leading-[2.2]">
+                  <p className="lg:col-span-8 font-nastaliq text-base sm:text-lg text-zinc-800 dark:text-zinc-200 leading-[2.25]">
                     {item.body}
                   </p>
                 </article>
               ))}
             </div>
 
-            {/* Closing Note */}
-            <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800">
-              <p className="font-nastaliq text-base sm:text-lg text-zinc-700 dark:text-zinc-300 leading-[2.1] bg-[#F8F8F6] dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 sm:p-6">
+            {/* Closing Note (Clean Editorial Footer Note — No Nested Box) */}
+            <div className="pt-7 border-t border-stone-200 dark:border-zinc-800 text-center">
+              <p className="font-nastaliq text-base sm:text-lg text-stone-600 dark:text-zinc-300 leading-[2.1] max-w-3xl mx-auto">
                 حضرت مولانا عبدالستار توحیدیؒ کی دینی، ملی اور علمی خدمات ایک وسیع باب ہیں، جن کا یہ مختصر تذکرہ بطورِ یادگار پیش کیا گیا ہے۔
               </p>
             </div>

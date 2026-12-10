@@ -12,7 +12,7 @@ const CURRENT_ELDERS = [
   {
     number: '٣',
     title: 'خطیب ابن خطیب حضرت مولانا پیر ثناءاللہ حسینی صاحب دامت برکاتہم',
-    role: 'خطیب جامع مسجد مکی راولپنڈی',
+    role: 'خطیب جامع مسجد مکی خیابان سرسید راولپنڈی',
   },
 ];
 
@@ -20,39 +20,37 @@ export function CurrentEldersSection() {
   return (
     <section
       id="elders"
-      className="py-10 lg:py-14 border-t border-zinc-200 dark:border-zinc-800"
+      className="py-10 lg:py-14 border-t border-stone-200/90 dark:border-zinc-800"
     >
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden">
-          <div className="bg-emerald-800 dark:bg-emerald-900 text-white px-6 sm:px-10 py-5 sm:py-6 text-center">
-            <h2 className="font-nastaliq text-2xl sm:text-3xl leading-[1.9] text-balance">
-              خانوادہ توحیدی کے موجودہ حضرات
-            </h2>
-          </div>
+      <div className="max-w-6xl mx-auto px-6 space-y-6">
+        <div className="rounded-2xl bg-emerald-900 dark:bg-emerald-950 text-white px-6 sm:px-10 py-5 sm:py-6 text-center border border-emerald-950/20 dark:border-emerald-800">
+          <h2 className="font-nastaliq text-2xl sm:text-3xl leading-[1.9] text-balance">
+            خانوادہ توحیدی کے موجودہ حضرات
+          </h2>
+        </div>
 
-          <div className="p-6 sm:p-10 flex flex-col gap-5">
-            {CURRENT_ELDERS.map((elder) => (
-              <article
-                key={elder.number}
-                className="rounded-xl bg-[#F8F8F6] dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-7 flex items-start gap-4"
+        <div className="flex flex-col gap-4">
+          {CURRENT_ELDERS.map((elder) => (
+            <article
+              key={elder.number}
+              className="rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200/90 dark:border-zinc-800 p-6 sm:p-8 flex items-start gap-5 transition-colors hover:border-emerald-800/30 dark:hover:border-emerald-700/40"
+            >
+              <span
+                aria-hidden="true"
+                className="font-nastaliq text-2xl sm:text-3xl text-emerald-900 dark:text-emerald-400 leading-[1.6] shrink-0"
               >
-                <span
-                  aria-hidden="true"
-                  className="font-nastaliq text-2xl sm:text-3xl text-emerald-800 dark:text-emerald-400 leading-[1.6] shrink-0"
-                >
-                  {elder.number}.
-                </span>
-                <div className="space-y-2">
-                  <p className="font-nastaliq text-xl sm:text-2xl text-zinc-950 dark:text-zinc-50 leading-[2.1]">
-                    {elder.title}
-                  </p>
-                  <p className="font-nastaliq text-lg sm:text-xl text-emerald-800 dark:text-emerald-400 leading-[1.9]">
-                    {elder.role}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+                {elder.number}.
+              </span>
+              <div className="space-y-2">
+                <p className="font-nastaliq text-xl sm:text-2xl text-zinc-950 dark:text-zinc-50 leading-[2.1]">
+                  {elder.title}
+                </p>
+                <p className="font-nastaliq text-lg sm:text-xl text-emerald-900 dark:text-emerald-400 leading-[1.9]">
+                  {elder.role}
+                </p>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

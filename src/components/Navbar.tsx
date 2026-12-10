@@ -1,54 +1,77 @@
 import {useState} from 'react';
-import {Download, Menu, X} from 'lucide-react';
+import {Menu, Moon, Sun, X} from 'lucide-react';
 
-const PDF_PATH = '/assets/aistudio/Maulana_Qari_Hussain_Ali_Toheedi_45aa980d.pdf';
+interface NavbarProps {
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
+}
 
-export function Navbar() {
+export function Navbar({theme, onToggleTheme}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
     {href: '#top', label: 'صفحۂ اول'},
     {href: '#biography', label: 'تعارف و سوانح'},
-    {href: '#tribute', label: 'پی ڈی ایف'},
+    {href: '#tribute', label: 'تذکرہ حضرت توحیدیؒ'},
+    {href: '#elders', label: 'موجودہ حضرات'},
     {href: '#contact', label: 'رابطہ'},
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F8F8F6]/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
-      <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-8">
-        {/* Zone 1: Brand Wordmark */}
+    <header className="sticky top-0 z-40 bg-[#FAF8F4]/92 dark:bg-zinc-950/92 backdrop-blur-md border-b border-stone-200/90 dark:border-zinc-800">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 sm:gap-5">
+        {/* Zone 1: Urdu Brand Wordmark */}
         <a
           href="#top"
-          className="font-nastaliq text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-zinc-50 leading-[1.75] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 rounded-sm"
+          className="font-nastaliq text-xl sm:text-2xl lg:text-3xl font-bold text-zinc-950 dark:text-zinc-50 leading-[1.75] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 rounded-sm"
         >
           محمد انس توحیدی
         </a>
 
-        {/* Zone 2: Clean Single-Line Nav Links */}
-        <nav
-          aria-label="بنیادی مینو"
-          className="hidden md:flex items-center gap-7 text-sm sm:text-base font-medium text-zinc-600 dark:text-zinc-300"
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="hover:text-zinc-950 dark:hover:text-white underline-offset-8 hover:underline transition-colors duration-150 leading-[1.9] whitespace-nowrap shrink-0"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Zone 3: Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
-          <a
-            href={PDF_PATH}
-            download="Mujahid_Khatm_e_Nabuwwat_Maulana_Hussain_Ali_Toheedi.pdf"
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors duration-150 leading-[1.8] whitespace-nowrap shrink-0"
+        {/* Zone 2: Center Nav Links + Light/Dark Mode Toggle between Urdu & English Names */}
+        <div className="flex items-center justify-center gap-4 lg:gap-6">
+          <nav
+            aria-label="بنیادی مینو"
+            className="hidden lg:flex items-center gap-6 text-sm sm:text-base font-medium text-stone-600 dark:text-zinc-300"
           >
-            <Download className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-            <span>ڈاؤن لوڈ پی ڈی ایف</span>
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="hover:text-emerald-900 dark:hover:text-emerald-400 underline-offset-8 hover:underline transition-colors duration-150 leading-[1.9] whitespace-nowrap shrink-0"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:border-emerald-700/40 hover:bg-stone-50 dark:hover:bg-zinc-800 transition-colors duration-150 leading-[1.8] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800"
+          >
+            {theme === 'light' ? (
+              <>
+                <Moon className="w-3.5 h-3.5 shrink-0 text-emerald-800" strokeWidth={1.75} />
+                <span>تاریک موڈ</span>
+              </>
+            ) : (
+              <>
+                <Sun className="w-3.5 h-3.5 shrink-0 text-amber-400" strokeWidth={1.75} />
+                <span>روشن موڈ</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Zone 3: English Brand Name on the Opposite Side + Mobile Menu Toggle */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a
+            href="#top"
+            dir="ltr"
+            className="hidden sm:inline-block font-sans text-sm sm:text-base font-semibold tracking-tight text-emerald-900 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors whitespace-nowrap shrink-0"
+          >
+            Muhammad Anas Toheedi
           </a>
 
           <button
@@ -56,7 +79,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'بند کریں' : 'مینو'}
             aria-expanded={mobileOpen}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-stone-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -64,28 +87,25 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-[#F8F8F6] dark:bg-zinc-950 px-6 py-4 space-y-3">
-          <nav className="flex flex-col gap-2">
+        <div className="lg:hidden border-t border-stone-200 dark:border-zinc-800 bg-[#FAF8F4] dark:bg-zinc-950 px-6 py-4 space-y-3">
+          <nav className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-2 text-base font-medium text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white leading-[1.9]"
+                className="py-2 text-base font-medium text-zinc-800 dark:text-zinc-200 hover:text-emerald-900 dark:hover:text-emerald-400 leading-[1.9]"
               >
                 {link.label}
               </a>
             ))}
           </nav>
-          <a
-            href={PDF_PATH}
-            download="Mujahid_Khatm_e_Nabuwwat_Maulana_Hussain_Ali_Toheedi.pdf"
-            onClick={() => setMobileOpen(false)}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white transition-colors leading-[1.8]"
+          <div
+            dir="ltr"
+            className="pt-2 border-t border-stone-200 dark:border-zinc-800 font-sans text-sm font-semibold text-emerald-900 dark:text-emerald-400 sm:hidden"
           >
-            <Download className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-            <span>ڈاؤن لوڈ پی ڈی ایف</span>
-          </a>
+            Muhammad Anas Toheedi
+          </div>
         </div>
       )}
     </header>

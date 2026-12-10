@@ -52,16 +52,16 @@ export default function App() {
   }, [theme]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F8F6] dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-950">
-      <Navbar />
+    <div className="min-h-screen flex flex-col bg-[#FAF8F4] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 antialiased selection:bg-emerald-900 selection:text-white dark:selection:bg-emerald-500 dark:selection:text-zinc-950">
+      <Navbar
+        theme={theme}
+        onToggleTheme={() =>
+          setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
+        }
+      />
 
       <main className="flex-1">
-        <HeroSection
-          theme={theme}
-          onToggleTheme={() =>
-            setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
-          }
-        />
+        <HeroSection />
 
         <BiographySection />
 
