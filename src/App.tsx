@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {BiographySection} from './components/BiographySection';
+import {CurrentEldersSection} from './components/CurrentEldersSection';
 import {Footer} from './components/Footer';
 import {HeroSection} from './components/HeroSection';
 import {Navbar} from './components/Navbar';
@@ -65,6 +66,8 @@ export default function App() {
         <BiographySection />
 
         <TributePdfSection />
+
+        <CurrentEldersSection />
       </main>
 
       <Footer />
